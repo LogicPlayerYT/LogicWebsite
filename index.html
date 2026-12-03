@@ -209,6 +209,12 @@ border:1px solid rgba(30,215,96,.35);background:rgba(30,215,96,.08);border-radiu
 .mstat.hl{border-color:rgba(242,193,78,.35)}
 .mstat.hl b{color:var(--gold)}
 
+.mlist{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.mlist .sub{font-size:.88rem}
+.mlist .sub b{color:var(--text)}
+.btn.spot{background:var(--spot);color:#06210f;border-color:var(--spot);font-weight:600}
+.btn.spot:hover{filter:brightness(1.08)}
+
 /* Links */
 .steam{grid-column:span 1}
 .dc{grid-column:span 2;align-items:flex-start}
@@ -452,6 +458,17 @@ footer{max-width:1060px;margin:0 auto;padding:30px 18px 48px;color:var(--muted);
       <div class="mstat"><b>982M</b><span>people outplayed</span></div>
       <div class="mstat"><b>~45 days</b><span>of listening</span></div>
     </div>
+    <div class="mlist">
+      <span class="lbl">🎶 My main playlist</span>
+      <p class="sub">I listen to the playlist frequently and update it with <mark>new songs every few days</mark>,<br>
+  with <mark>5 of my friends already collaborating</mark> on it as well.</p>
+      <p class="sub">Want to be a collaborator? Leave a comment below or message me on Discord and I'll send you the invite link xd</p>
+      <div class="row">
+        <a class="btn spot" href="https://open.spotify.com/playlist/3yakw8JplvDns4M3djllpb" target="_blank" rel="noopener">▶ Open playlist</a>
+        <a class="btn" href="#comments">💬 Ask to collab</a>
+        <button id="copy2" type="button">Copy Discord</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -616,6 +633,7 @@ function copyName(){
   }else{toast("Discord: "+DISCORD_NAME);}
 }
 document.getElementById("copy").addEventListener("click",copyName);
+document.getElementById("copy2").addEventListener("click",copyName);
 
 // Avatar easter egg
 var pfp=document.getElementById("pfp");
