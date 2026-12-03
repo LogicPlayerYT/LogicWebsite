@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0c;--card:#131316;--card2:#0f0f12;--line:#24242a;--line2:#33333b;--text:#f3f3f5;--muted:#8d8d96;
---gold:#f2c14e;--gold2:#c9952a;--teal:#3fd0c9;--red:#ff6b6b;
+--gold:#f2c14e;--gold2:#c9952a;--teal:#3fd0c9;--red:#ff6b6b;--spot:#1ed760;
 --sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--r:18px}
 *{box-sizing:border-box}
 html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:80px}
@@ -184,6 +184,31 @@ display:grid;place-items:center;transition:transform .2s;box-shadow:0 10px 30px 
 .skills li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.93rem;transition:border-color .2s,transform .2s;background:rgba(10,10,12,.4)}
 .skills li:hover{border-color:var(--gold);transform:translateY(-2px)}
 
+/* Music (Spotify) */
+.music{grid-column:1/-1;flex-direction:row;align-items:stretch;justify-content:flex-start;gap:0;padding:0;min-height:300px}
+.music:hover{border-color:rgba(30,215,96,.35)}
+.music::before{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(30,215,96,.1),transparent 70%)}
+.mshot{position:relative;flex:none;width:min(300px,38%);display:grid;place-items:center;padding:22px;overflow:hidden;
+border-right:1px solid var(--line);background:#0c0c0f}
+.mshot .mbg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;
+filter:blur(26px) brightness(.45) saturate(1.4);z-index:0}
+.mshot .mimg{position:relative;z-index:1;width:100%;max-width:240px;height:auto;display:block;border-radius:14px;
+border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px rgba(0,0,0,.6);transition:transform .4s}
+.music:hover .mimg{transform:scale(1.03) rotate(-1deg)}
+.minfo{flex:1;min-width:0;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.mtag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.75rem;color:var(--spot);
+border:1px solid rgba(30,215,96,.35);background:rgba(30,215,96,.08);border-radius:999px;padding:4px 12px}
+.mtag i{width:7px;height:7px;border-radius:50%;background:var(--spot);display:block}
+.mbig{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mbig b{font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums}
+.mbig span{color:var(--muted);font-size:1rem}
+.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mstat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(10,10,12,.45);display:flex;flex-direction:column;gap:2px}
+.mstat b{font-size:1.25rem;line-height:1.2;color:var(--text);font-variant-numeric:tabular-nums}
+.mstat span{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.mstat.hl{border-color:rgba(242,193,78,.35)}
+.mstat.hl b{color:var(--gold)}
+
 /* Links */
 .steam{grid-column:span 1}
 .dc{grid-column:span 2;align-items:flex-start}
@@ -233,6 +258,12 @@ footer{max-width:1060px;margin:0 auto;padding:30px 18px 48px;color:var(--muted);
   .hero,.term,.video,.journey,.cs2{grid-row:auto}
   .nav-links a:nth-child(n+4){display:none}
 }
+@media(max-width:700px){
+  .music{flex-direction:column}
+  .mshot{width:100%;border-right:0;border-bottom:1px solid var(--line)}
+  .mshot .mimg{max-width:230px}
+  .minfo{padding:20px 22px 22px}
+}
 @media(max-width:520px){
   .bento{grid-template-columns:1fr}
   .hero,.term,.video,.journey,.cs2,.skills,.dc,.groups,.game.big,.steam{grid-column:auto}
@@ -240,6 +271,7 @@ footer{max-width:1060px;margin:0 auto;padding:30px 18px 48px;color:var(--muted);
   .nav-links{display:none}
   .screen{height:300px}
   .cover .icon{width:clamp(90px,42%,160px)}
+  .mstats{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -401,6 +433,26 @@ footer{max-width:1060px;margin:0 auto;padding:30px 18px 48px;color:var(--muted);
     <li>🌍 GeoGuessr</li>
     <li>🧸 Poppy Playtime</li>
   </ul>
+</section>
+
+<!-- ===== MUSIC ===== -->
+<h2 class="sec" id="music">🎧 My music <small>always vibing</small></h2>
+
+<section class="card music" aria-label="My Spotify stats">
+  <div class="mshot">
+    <img class="mbg" src="spotify.jpg" alt="" aria-hidden="true" loading="lazy">
+    <img class="mimg" src="spotify.jpg" alt="Spotify stats: 65,289 minutes listened, top 2% of listeners" width="423" height="531" loading="lazy">
+  </div>
+  <div class="minfo">
+    <span class="mtag"><i></i>Spotify</span>
+    <div class="mbig"><b>65,289</b><span>minutes listened</span></div>
+    <p class="sub">That's around 45 days of non-stop music. Yes, I have a problem. No, I'm not fixing it xd</p>
+    <div class="mstats">
+      <div class="mstat hl"><b>Top 2%</b><span>of all listeners</span></div>
+      <div class="mstat"><b>982M</b><span>people outplayed</span></div>
+      <div class="mstat"><b>~45 days</b><span>of listening</span></div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== LINKS ===== -->
