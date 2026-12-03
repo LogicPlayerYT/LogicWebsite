@@ -212,6 +212,10 @@ border:1px solid rgba(30,215,96,.35);background:rgba(30,215,96,.08);border-radiu
 .mlist{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
 .mlist .sub{font-size:.88rem}
 .mlist .sub b{color:var(--text)}
+.mpl{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;line-height:0;transition:border-color .2s,transform .2s}
+.mpl img{width:100%;height:auto;display:block;transition:transform .4s}
+.mpl:hover{border-color:rgba(30,215,96,.45)}
+.mpl:hover img{transform:scale(1.02)}
 .btn.spot{background:var(--spot);color:#06210f;border-color:var(--spot);font-weight:600}
 .btn.spot:hover{filter:brightness(1.08)}
 
@@ -460,6 +464,14 @@ footer{max-width:1060px;margin:0 auto;padding:30px 18px 48px;color:var(--muted);
     </div>
     <div class="mlist">
       <span class="lbl">🎶 My main playlist</span>
+      <a class="mpl" href="https://open.spotify.com/playlist/3yakw8JplvDns4M3djllpb" target="_blank" rel="noopener" aria-label="Open my Spotify playlist">
+        <img src="playlist.png" alt="Spotify public playlist LogicPlayerYT: 2,333 songs, over 24 hours, 14 saves" width="926" height="260" loading="lazy">
+      </a>
+      <div class="mstats">
+        <div class="mstat hl"><b>2,333</b><span>songs</span></div>
+        <div class="mstat"><b>24+ hours</b><span>of music</span></div>
+        <div class="mstat"><b>14</b><span>saves</span></div>
+      </div>
       <p class="sub">I listen to the playlist frequently and update it with new songs every few days,<br><span class="p">with 5 of my friends already collaborating on it as well.</span></p>
       <p class="sub">Want to be a collaborator? Leave a comment below or message me on Discord and I'll send you the invite link xd</p>
       <div class="row">
